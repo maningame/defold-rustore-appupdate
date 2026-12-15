@@ -16,7 +16,9 @@
 ## Подключение
 
 В `[project] dependencies` Android-цели (`platforms/<цель>/platform.settings`) —
-вместе с core, сам Defold его не подтянет. Манифест и ресурсы не нужны.
+вместе с core, сам Defold его не подтянет. Манифест и ресурсы не нужны, но `[android] minimum_sdk_version` —
+не ниже 23: столько объявляет RuStore SDK (`ru.rustore.sdk:activitylauncher` 10.5.1), и с 21 по умолчанию сборка
+падает на слиянии манифестов.
 
 ```ini
 dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-1.zip
@@ -52,7 +54,7 @@ rustoreappupdate.get_appupdateinfo()
 ```
 node tools/rustore.js check                   # что нового у RuStore
 node tools/rustore.js update appupdate        # папка с GitFlic поверх наших отличий
-node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS и Android
+node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windows, macOS, Android, iOS, HTML5
 ```
 
 Откуда снята папка — `gitflic.json`. Отличия от GitFlic скрипт переносит трёхсторонним слиянием, конфликт —
