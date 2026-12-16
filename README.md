@@ -9,7 +9,7 @@
 |---|---|
 | SDK | `ru.rustore.sdk:appupdate:10.5.1` |
 | Источник | rustore-defold-appupdate, `master` от 08.09.2026 (`03c35e5`) |
-| Нужен core | [defold-rustore-core](https://github.com/maningame/defold-rustore-core) `10.5.0-2` |
+| Нужен core | [defold-rustore-core](https://github.com/maningame/defold-rustore-core) `10.5.1` |
 | Платформы | Android, Defold 1.9+; на остальных — пустой модуль |
 | Документация | [rustore.ru/help/sdk/updates/defold/10-5-1](https://www.rustore.ru/help/sdk/updates/defold/10-5-1) |
 
@@ -21,8 +21,8 @@
 падает на слиянии манифестов.
 
 ```ini
-dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.0-2.zip
-dependencies#M = https://github.com/maningame/defold-rustore-appupdate/archive/refs/tags/10.5.1-1.zip
+dependencies#N = https://github.com/maningame/defold-rustore-core/archive/refs/tags/10.5.1.zip
+dependencies#M = https://github.com/maningame/defold-rustore-appupdate/archive/refs/tags/10.5.2.zip
 ```
 
 Только для сборки в RuStore: обновляет из RuStore, в Google Play у обновлений свой механизм.
@@ -58,8 +58,8 @@ node tools/rustore.js verify --bob <bob.jar>  # сборка под Linux, Windo
 ```
 
 Откуда снята папка — `gitflic.json`. Отличия от GitFlic скрипт переносит трёхсторонним слиянием, конфликт —
-только там, где RuStore поменял те же строки. Тег — версия SDK, наша правка поверх той же версии —
-`<версия>-1`, `<версия>-2`.
+только там, где RuStore поменял те же строки. Тег — версия по semver, без суффиксов: новый SDK — его номер,
+если он больше последнего тега, наша правка — следующий патч (`10.5.0` → `10.5.1`).
 
 ## Лицензия
 
